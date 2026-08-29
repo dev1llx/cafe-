@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Amorino brand palette */
+    --background: 30 25% 96%;
+    --foreground: 20 14% 10%;
+
+    --card: 36 30% 98%;
+    --card-foreground: 20 14% 10%;
+
+    --popover: 36 30% 98%;
+    --popover-foreground: 20 14% 10%;
+
+    --primary: 32 40% 22%;
+    --primary-foreground: 36 35% 96%;
+
+    --secondary: 30 20% 90%;
+    --secondary-foreground: 20 14% 10%;
+
+    --muted: 30 18% 88%;
+    --muted-foreground: 25 10% 40%;
+
+    --accent: 38 65% 52%;
+    --accent-foreground: 20 14% 10%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 36 35% 96%;
+
+    --border: 30 18% 82%;
+    --input: 30 18% 82%;
+    --ring: 38 65% 52%;
+
+    --gold: 38 62% 50%;
+    --gold-light: 42 70% 62%;
+    --gold-dark: 36 55% 38%;
+
+    --espresso: 25 45% 18%;
+    --espresso-light: 28 35% 28%;
+
+    --champagne: 40 50% 85%;
+    --cream: 38 45% 94%;
+    --beige: 32 30% 86%;
+
+    --chart-1: 38 62% 50%;
+    --chart-2: 25 45% 40%;
+    --chart-3: 42 70% 62%;
+    --chart-4: 30 30% 50%;
+    --chart-5: 20 14% 30%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 20 14% 6%;
+    --foreground: 36 35% 96%;
+
+    --card: 22 16% 10%;
+    --card-foreground: 36 35% 96%;
+
+    --popover: 22 16% 10%;
+    --popover-foreground: 36 35% 96%;
+
+    --primary: 38 62% 50%;
+    --primary-foreground: 20 14% 8%;
+
+    --secondary: 22 12% 16%;
+    --secondary-foreground: 36 35% 96%;
+
+    --muted: 22 10% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 38 62% 50%;
+    --accent-foreground: 20 14% 8%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 36 35% 96%;
+
+    --border: 22 12% 20%;
+    --input: 22 12% 20%;
+    --ring: 38 62% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01";
+  }
+}
+
+@layer components {
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)), hsl(var(--gold-dark)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)), hsl(var(--gold-dark)));
+  }
+
+  .border-gold-gradient {
+    border-image: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold-dark))) 1;
+  }
+
+  .glass-dark {
+    background: rgba(20, 14, 10, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-light {
+    background: rgba(255, 252, 245, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .section-pad {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-lux {
+    @apply mx-auto max-w-7xl;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold-dark));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold));
+}
+
+/* Hide scrollbar for horizontal category bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible */
+*:focus-visible {
+  outline: 2px solid hsl(var(--gold));
+  outline-offset: 2px;
+}
